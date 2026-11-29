@@ -12,11 +12,7 @@ def chunk_document(
     """Split a document page into overlapping chunks with source metadata."""
 
     size = chunk_size if chunk_size is not None else settings.chunk_size
-    overlap = (
-        chunk_overlap
-        if chunk_overlap is not None
-        else settings.chunk_overlap
-    )
+    overlap = chunk_overlap if chunk_overlap is not None else settings.chunk_overlap
 
     if size <= 0:
         raise ValueError("Chunk size must be greater than zero.")

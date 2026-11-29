@@ -1,5 +1,3 @@
-
-
 from pypdf import PdfWriter
 
 from app.ingestion.pipeline import process_pdf
@@ -35,12 +33,9 @@ def create_text_page(writer, text):
     )
 
     content = DecodedStreamObject()
-    content.set_data(
-        f"BT /F1 12 Tf 50 250 Td ({text}) Tj ET".encode("ascii")
-    )
+    content.set_data(f"BT /F1 12 Tf 50 250 Td ({text}) Tj ET".encode("ascii"))
 
     page[NameObject("/Contents")] = content
-
 
 
 def test_process_pdf_extracts_and_chunks_multiple_pages(tmp_path):
@@ -65,22 +60,25 @@ def test_process_pdf_extracts_and_chunks_multiple_pages(tmp_path):
     assert len(chunks) == 8
 
     assert [chunk.text for chunk in chunks] == [
-    "ABCDE",
-    "DEFGH",
-    "GHIJK",
-    "JKL",
-    "MNOPQ",
-    "PQRST",
-    "STUVW",
-    "VWX",
+        "ABCDE",
+        "DEFGH",
+        "GHIJK",
+        "JKL",
+        "MNOPQ",
+        "PQRST",
+        "STUVW",
+        "VWX",
     ]
 
-    assert all(
-        chunk.document_name == "sample_policy.pdf"
-        for chunk in chunks
-    )
+    assert all(chunk.document_name == "sample_policy.pdf" for chunk in chunks)
 
     assert [chunk.page_number for chunk in chunks] == [
-        1, 1, 1, 1,
-        2, 2, 2, 2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
     ]

@@ -25,8 +25,6 @@ class DocumentPage(BaseModel):
     )
 
 
-
-
 class DocumentChunk(BaseModel):
     """Represents a searchable text chunk with source metadata."""
 
@@ -53,4 +51,25 @@ class DocumentChunk(BaseModel):
     text: str = Field(
         min_length=1,
         description="Text content of the chunk.",
+    )
+
+
+class DocumentIndexingResult(BaseModel):
+    """Summary of a successfully indexed document."""
+
+    document_id: str = Field(
+        min_length=1,
+        description="Unique identifier of the indexed document.",
+    )
+    document_name: str = Field(
+        min_length=1,
+        description="Name of the indexed PDF document.",
+    )
+    pages_processed: int = Field(
+        ge=0,
+        description="Number of pages containing extractable text.",
+    )
+    chunks_indexed: int = Field(
+        ge=1,
+        description="Number of document chunks stored in the vector database.",
     )

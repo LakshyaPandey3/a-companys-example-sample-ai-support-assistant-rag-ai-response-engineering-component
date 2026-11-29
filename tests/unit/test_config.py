@@ -1,4 +1,3 @@
-
 import pytest
 from pydantic import ValidationError
 
@@ -14,6 +13,7 @@ def test_settings_load_successfully():
     assert settings.chunk_size == 1000
     assert settings.chunk_overlap == 200
     assert settings.top_k == 5
+    assert settings.embedding_dimensions == 384
 
 
 def test_chunk_overlap_must_be_smaller_than_chunk_size():
@@ -31,3 +31,18 @@ def test_chunk_size_must_be_positive():
 
     with pytest.raises(ValidationError):
         Settings(chunk_size=0)
+
+
+def test_embedding_dimensions_must_be_positive():
+    """Verify that embedding dimensions must be greater than zero."""
+
+    with pytest.raises(ValidationError):
+        Settings(embedding_dimensions=0)
+
+
+def test_embedding_dimensions_accepts_custom_value():
+    """Verify that embedding dimensions can be explicitly configured."""
+
+    custom_settings = Settings(embedding_dimensions=768)
+
+    assert custom_settings.embedding_dimensions == 768

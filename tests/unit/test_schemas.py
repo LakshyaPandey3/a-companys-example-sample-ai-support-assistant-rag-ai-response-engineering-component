@@ -1,4 +1,3 @@
-
 import pytest
 from pydantic import ValidationError
 
@@ -13,9 +12,7 @@ from app.api.schemas import (
 def test_valid_chat_request():
     """Verify that a valid user question is accepted."""
 
-    request = ChatRequest(
-        question="What documents are required to apply?"
-    )
+    request = ChatRequest(question="What documents are required to apply?")
 
     assert request.question == "What documents are required to apply?"
 

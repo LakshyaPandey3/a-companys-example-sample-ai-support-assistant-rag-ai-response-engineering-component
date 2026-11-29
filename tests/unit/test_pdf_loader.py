@@ -1,4 +1,3 @@
-
 import pytest
 from pypdf import PdfWriter
 from pypdf.generic import (
@@ -33,7 +32,6 @@ def sample_pdf(tmp_path):
     return pdf_path
 
 
-
 def create_text_page(writer, text):
     """Add a PDF page containing extractable text."""
 
@@ -58,12 +56,9 @@ def create_text_page(writer, text):
     )
 
     content = DecodedStreamObject()
-    content.set_data(
-        f"BT /F1 12 Tf 50 250 Td ({text}) Tj ET".encode("ascii")
-    )
+    content.set_data(f"BT /F1 12 Tf 50 250 Td ({text}) Tj ET".encode("ascii"))
 
     page[NameObject("/Contents")] = content
-
 
 
 def test_load_pdf_rejects_nonexistent_file(tmp_path):
@@ -91,6 +86,7 @@ def test_load_pdf_returns_empty_list_for_blank_pages(sample_pdf):
     pages = load_pdf(sample_pdf)
 
     assert pages == []
+
 
 def test_load_pdf_extracts_text_and_preserves_page_numbers(tmp_path):
     """Verify actual text extraction and original page numbering."""

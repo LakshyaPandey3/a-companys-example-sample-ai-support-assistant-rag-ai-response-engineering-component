@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -10,14 +9,10 @@ def load_pdf(file_path: Path) -> list[DocumentPage]:
     """Extract text from a PDF and return structured page objects."""
 
     if not file_path.exists():
-        raise FileNotFoundError(
-            f"PDF file not found: {file_path}"
-        )
+        raise FileNotFoundError(f"PDF file not found: {file_path}")
 
     if file_path.suffix.lower() != ".pdf":
-        raise ValueError(
-            "Only PDF files are supported."
-        )
+        raise ValueError("Only PDF files are supported.")
 
     reader = PdfReader(file_path)
 

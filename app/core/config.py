@@ -23,6 +23,7 @@ class Settings(BaseSettings):
 
     # Embedding configuration
     embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_dimensions: int = Field(default=384, gt=0)
 
     # Vector database configuration
     qdrant_path: Path = Path("./storage/qdrant")
@@ -35,9 +36,7 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def validate_chunk_configuration(self):
         if self.chunk_overlap >= self.chunk_size:
-            raise ValueError(
-                "CHUNK_OVERLAP must be smaller than CHUNK_SIZE."
-            )
+            raise ValueError("CHUNK_OVERLAP must be smaller than CHUNK_SIZE.")
         return self
 
 

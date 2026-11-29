@@ -1,4 +1,3 @@
-
 import pytest
 
 from app.ingestion.chunker import chunk_document
@@ -129,9 +128,7 @@ def test_chunk_document_rejects_overlap_equal_to_chunk_size(sample_page):
 def test_chunk_document_returns_empty_list_for_whitespace(sample_page):
     """Verify that whitespace-only page content produces no chunks."""
 
-    whitespace_page = sample_page.model_copy(
-        update={"text": "   \n   "}
-    )
+    whitespace_page = sample_page.model_copy(update={"text": "   \n   "})
 
     chunks = chunk_document(whitespace_page)
 
