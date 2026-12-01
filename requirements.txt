@@ -15,8 +15,9 @@ openai==3.60.0
 fastembed==0.9.1
 qdrant-client[fastembed]==1.20.0
 
-# PDF text extraction
+# PDF processing and document generation
 pypdf==7.1.1
+reportlab==5.1.2
 python-multipart==0.0.34
 
 # Testing and code quality
