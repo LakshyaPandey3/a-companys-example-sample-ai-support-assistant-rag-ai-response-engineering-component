@@ -120,3 +120,7 @@ class Retriever:
         )
 
         return fused_results[:effective_limit]
+
+    def close(self) -> None:
+        """Release the vector database client."""
+        self.vector_store.client.close()

@@ -41,3 +41,7 @@ class GroqClient:
             raise RuntimeError("The LLM returned an empty response.")
 
         return content.strip()
+
+    def close(self) -> None:
+        """Close the underlying HTTP client."""
+        self.client.close()
