@@ -2,6 +2,7 @@ from app.ingestion.schemas import DocumentChunk
 
 
 class RetrievedChunk(DocumentChunk):
-    """A document chunk returned by semantic search with its relevance score."""
+    """A retrieved document chunk with similarity and optional fusion scores."""
 
     score: float
+    fusion_score: float | None = None

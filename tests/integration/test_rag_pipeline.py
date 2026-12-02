@@ -20,8 +20,11 @@ from app.retrieval.retriever import Retriever
 from app.retrieval.vector_store import VectorStore
 
 
-def create_text_page(writer, text):
+def create_text_page(writer, text, document_id=None):
     """Add a PDF page containing extractable text."""
+
+    if document_id is not None:
+        text = f"{document_id} | Version 1.0 {text}"
 
     page = writer.add_blank_page(width=300, height=300)
 
@@ -60,6 +63,7 @@ def test_end_to_end_rag_api_pipeline(tmp_path):
         writer,
         "Applicants must submit academic transcripts and "
         "government issued identity proof during registration.",
+        document_id="PL-TEST-RAG-001",
     )
 
     create_text_page(

@@ -13,8 +13,11 @@ from app.retrieval.retriever import Retriever
 from app.retrieval.vector_store import VectorStore
 
 
-def create_text_page(writer, text):
+def create_text_page(writer, text, document_id=None):
     """Add a PDF page containing extractable text."""
+
+    if document_id is not None:
+        text = f"{document_id} | Version 1.0 {text}"
 
     page = writer.add_blank_page(width=300, height=300)
 
@@ -53,6 +56,7 @@ def test_end_to_end_document_indexing_and_retrieval(tmp_path):
         writer,
         "Applicants must submit academic transcripts and "
         "government issued identity proof during registration.",
+        document_id="PL-TEST-INGEST-001",
     )
 
     create_text_page(
@@ -82,7 +86,7 @@ def test_end_to_end_document_indexing_and_retrieval(tmp_path):
 
         indexing_result = indexer.index_pdf(pdf_path)
 
-        assert indexing_result.document_id == "applicant_support_guide"
+        assert indexing_result.document_id == "PL-TEST-INGEST-001"
         assert indexing_result.document_name == "applicant_support_guide.pdf"
         assert indexing_result.pages_processed == 2
         assert indexing_result.chunks_indexed >= 2
@@ -147,6 +151,7 @@ def test_end_to_end_document_reindexing_removes_obsolete_chunks(tmp_path):
             first_writer,
             "Applicants must submit academic transcripts "
             "during the initial registration process.",
+            document_id="PL-TEST-REINDEX-001",
         )
 
         with pdf_path.open("wb") as pdf_file:
@@ -173,6 +178,7 @@ def test_end_to_end_document_reindexing_removes_obsolete_chunks(tmp_path):
             second_writer,
             "Applicants can track scholarship payment schedules "
             "through the student finance portal.",
+            document_id="PL-TEST-REINDEX-001",
         )
 
         with pdf_path.open("wb") as pdf_file:

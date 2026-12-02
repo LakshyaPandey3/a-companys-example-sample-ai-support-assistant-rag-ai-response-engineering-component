@@ -3,8 +3,11 @@ from pypdf import PdfWriter
 from app.ingestion.pipeline import process_pdf
 
 
-def create_text_page(writer, text):
+def create_text_page(writer, text, document_id=None):
     """Add a PDF page containing extractable text."""
+
+    if document_id is not None:
+        text = f"{document_id} | Version 1.0 {text}"
 
     from pypdf.generic import (
         DecodedStreamObject,
@@ -45,7 +48,11 @@ def test_process_pdf_extracts_and_chunks_multiple_pages(tmp_path):
 
     writer = PdfWriter()
 
-    create_text_page(writer, "ABCDEFGHIJKL")
+    create_text_page(
+        writer,
+        "ABCDEFGHIJKL",
+        document_id="PL-TEST-001",
+    )
     create_text_page(writer, "MNOPQRSTUVWX")
 
     with pdf_path.open("wb") as pdf_file:

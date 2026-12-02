@@ -39,3 +39,32 @@ def test_generated_answer_rejects_duplicate_citation_ids():
             answer="Registration begins online.",
             cited_chunk_ids=["chunk-1", "chunk-1"],
         )
+
+
+def test_generated_answer_rejects_whitespace_only_answer():
+    with pytest.raises(
+        ValidationError,
+        match="Generated answer cannot be empty or whitespace",
+    ):
+        GeneratedAnswer(
+            answer="   ",
+            cited_chunk_ids=["chunk-1"],
+        )
+
+
+def test_generated_answer_strips_surrounding_whitespace():
+    result = GeneratedAnswer(
+        answer="  Registration begins online.  ",
+        cited_chunk_ids=["chunk-1"],
+    )
+
+    assert result.answer == "Registration begins online."
+
+
+def test_generated_answer_rejects_unexpected_fields():
+    with pytest.raises(ValidationError, match="Extra inputs are not permitted"):
+        GeneratedAnswer(
+            answer="Registration begins online.",
+            cited_chunk_ids=["chunk-1"],
+            confidence=0.99,
+        )
