@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171329">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+
+    <title>PurpleLotus Technologies | AI Support</title>
+
+    <meta
+        name="description"
+        content="Get reliable answers about PurpleLotus Technologies through our AI-powered support assistant."
+    >
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/app.js" defer></script>
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">P</div>
+
+                <div class="brand-copy">
+                    <h1>PurpleLotus</h1>
+                    <span>TECHNOLOGIES</span>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <p class="sidebar-label">YOUR SUPPORT ASSISTANT</p>
+
+                <div class="sidebar-description">
+                    Find answers about our services, policies and support information.
+                </div>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="sidebar-info">
+                    <span class="info-icon">✦</span>
+                    <div>
+                        <h3>Knowledge-powered support</h3>
+                        <p>Answers grounded in company documentation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="company-avatar">PL</div>
+                <div>
+                    <strong>PurpleLotus Technologies</strong>
+                    <span>AI Support Workspace</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main application -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div class="topbar-heading">
+                    <span class="mobile-brand">PurpleLotus</span>
+                    <h2>AI Support Assistant</h2>
+                    <p>How can we help you today?</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="connection-status" id="api-status">
+                        <span class="status-indicator"></span>
+                        <span class="status-text">Checking connection...</span>
+                    </div>
+
+                    <button
+                        class="new-chat-button"
+                        id="new-chat-button"
+                        type="button"
+                        title="Start a new conversation"
+                    >
+                        <span aria-hidden="true">＋</span>
+                        <span>New chat</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat workspace -->
+            <section class="chat-workspace" aria-label="Support conversation">
+
+                <div
+                    class="chat-messages"
+                    id="chat-messages"
+                    role="log"
+                    aria-live="polite"
+                    aria-relevant="additions"
+                >
+
+                    <!-- Welcome screen -->
+                    <div class="welcome-screen" id="welcome-screen">
+
+                        <div class="welcome-icon">✦</div>
+
+                        <span class="welcome-eyebrow">
+                            PURPLELOTUS AI SUPPORT
+                        </span>
+
+                        <h2>
+                            Hello! How can we
+                            <span>help you?</span>
+                        </h2>
+
+                        <p class="welcome-description">
+                            Ask us anything about PurpleLotus Technologies.
+                            I'll help you find answers using our company knowledge base.
+                        </p>
+
+                        <div class="suggestion-heading">
+                            <span>GET STARTED WITH A QUESTION</span>
+                        </div>
+
+                        <div class="suggestion-grid">
+
+                            <button
+                                class="suggestion-card"
+                                type="button"
+                                data-question="What services does PurpleLotus Technologies offer?"
+                            >
+                                <span class="suggestion-icon">◇</span>
+                                <span>
+                                    <strong>Our services</strong>
+                                    <small>Explore what we offer</small>
+                                </span>
+                                <span class="suggestion-arrow">↗</span>
+                            </button>
+
+                            <button
+                                class="suggestion-card"
+                                type="button"
+                                data-question="What are the company's pricing and payment policies?"
+                            >
+                                <span class="suggestion-icon">₹</span>
+                                <span>
+                                    <strong>Pricing and payments</strong>
+                                    <small>Understand our policies</small>
+                                </span>
+                                <span class="suggestion-arrow">↗</span>
+                            </button>
+
+                            <button
+                                class="suggestion-card"
+                                type="button"
+                                data-question="How can I contact customer support?"
+                            >
+                                <span class="suggestion-icon">◎</span>
+                                <span>
+                                    <strong>Customer support</strong>
+                                    <small>Find support information</small>
+                                </span>
+                                <span class="suggestion-arrow">↗</span>
+                            </button>
+
+                            <button
+                                class="suggestion-card"
+                                type="button"
+                                data-question="What is the company's refund and cancellation policy?"
+                            >
+                                <span class="suggestion-icon">↻</span>
+                                <span>
+                                    <strong>Refunds and cancellations</strong>
+                                    <small>Learn about our policies</small>
+                                </span>
+                                <span class="suggestion-arrow">↗</span>
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Message composer -->
+                <div class="composer-area">
+                    <form class="chat-form" id="chat-form">
+
+                        <label class="visually-hidden" for="question-input">
+                            Ask a question about PurpleLotus Technologies
+                        </label>
+
+                        <textarea
+                            id="question-input"
+                            name="question"
+                            placeholder="Ask anything about PurpleLotus Technologies..."
+                            maxlength="2000"
+                            rows="1"
+                            required
+                        ></textarea>
+
+                        <div class="composer-footer">
+                            <span class="composer-hint">
+                                <span>✦</span>
+                                Answers are generated from company knowledge.
+                            </span>
+
+                            <button
+                                class="send-button"
+                                id="send-button"
+                                type="submit"
+                                aria-label="Send message"
+                            >
+                                <span>Send</span>
+                                <span aria-hidden="true">↑</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <p class="disclaimer">
+                        AI-generated responses may contain inaccuracies.
+                        Please verify important information against the cited sources.
+                    </p>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>

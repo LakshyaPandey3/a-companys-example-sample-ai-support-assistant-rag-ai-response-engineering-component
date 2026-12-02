@@ -27,6 +27,8 @@ class Settings(BaseSettings):
 
     # Vector database configuration
     qdrant_path: Path = Path("./storage/qdrant")
+    qdrant_url: str | None = None
+    qdrant_api_key: SecretStr | None = None
 
     # RAG configuration
     chunk_size: int = Field(default=1000, gt=0)

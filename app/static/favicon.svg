@@ -1,0 +1,27 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9870c3"/>
+      <stop offset="1" stop-color="#482568"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="17" fill="url(#bg)"/>
+
+  <!-- Crescent detail -->
+  <path d="M45 10a10 10 0 1 0 9 15 9 9 0 0 1-9-15Z"
+        fill="#eadcf8"/>
+
+  <!-- Lotus petals -->
+  <g fill="#ffffff">
+    <path d="M32 13C25 21 24 29 32 37C40 29 39 21 32 13Z"/>
+    <path d="M27 36C16 29 12 34 14 42C19 48 26 44 32 39Z"/>
+    <path d="M37 36C48 29 52 34 50 42C45 48 38 44 32 39Z"/>
+    <path d="M29 39C23 37 19 42 21 48C24 52 29 48 32 42Z"/>
+    <path d="M35 39C41 37 45 42 43 48C40 52 35 48 32 42Z"/>
+  </g>
+
+  <path d="M17 51Q32 56 47 51"
+        fill="none" stroke="#eadcf8"
+        stroke-width="2.5" stroke-linecap="round"/>
+</svg>

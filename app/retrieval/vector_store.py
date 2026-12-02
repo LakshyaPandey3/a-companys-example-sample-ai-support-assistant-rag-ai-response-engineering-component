@@ -5,7 +5,7 @@ from app.ingestion.schemas import DocumentChunk
 
 
 class VectorStore:
-    """Manage persistent vector storage using Qdrant."""
+    """Manage local or cloud-based vector storage using Qdrant."""
 
     COLLECTION_NAME = "support_knowledge_base"
 
@@ -23,16 +23,28 @@ class VectorStore:
         if self.vector_size <= 0:
             raise ValueError("Vector size must be greater than zero.")
 
-        if client is None:
+        if client is not None:
+            self.client = client
+        elif settings.qdrant_url:
+            api_key = (
+                settings.qdrant_api_key.get_secret_value()
+                if settings.qdrant_api_key is not None
+                else None
+            )
+
+            self.client = QdrantClient(
+                url=settings.qdrant_url,
+                api_key=api_key,
+            )
+        else:
             settings.qdrant_path.parent.mkdir(
                 parents=True,
                 exist_ok=True,
             )
             self.client = QdrantClient(path=str(settings.qdrant_path))
-        else:
-            self.client = client
 
         self._ensure_collection()
+        self._ensure_payload_indexes()
 
     def _ensure_collection(self) -> None:
         """Create the collection or validate its existing vector configuration."""
@@ -67,6 +79,21 @@ class VectorStore:
                 f"expected {models.Distance.COSINE}, "
                 f"received {vector_config.distance}."
             )
+
+    def _ensure_payload_indexes(self) -> None:
+        """Create keyword indexes required by document-level filtering."""
+
+        collection_info = self.client.get_collection(self.collection_name)
+        existing_indexes = collection_info.payload_schema
+
+        for field_name in ("document_id", "chunk_id"):
+            if field_name not in existing_indexes:
+                self.client.create_payload_index(
+                    collection_name=self.collection_name,
+                    field_name=field_name,
+                    field_schema=models.PayloadSchemaType.KEYWORD,
+                    wait=True,
+                )
 
     def add_chunks(
         self,

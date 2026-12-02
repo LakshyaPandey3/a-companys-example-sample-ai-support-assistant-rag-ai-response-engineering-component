@@ -1,12 +1,17 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.routes import (
     get_answer_generator,
     get_retriever,
     router,
 )
+
+BASE_DIR = Path(__file__).resolve().parent
 
 
 @asynccontextmanager
@@ -39,4 +44,20 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# Serve frontend assets.
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR / "static"),
+    name="static",
+)
+
+
+# Serve the chat interface.
+@app.get("/", include_in_schema=False)
+async def serve_frontend():
+    """Serve the PurpleLotus support assistant interface."""
+    return FileResponse(BASE_DIR / "templates" / "index.html")
+
+
+# Keep the existing API routes.
 app.include_router(router)
